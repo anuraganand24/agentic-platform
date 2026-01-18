@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package agent_grpc;
+
+message AgentTask {
+  string id = 1;
+  string type = 2;
+  string input = 3;
+}
+
+message AgentRequest {
+  repeated AgentTask tasks = 1;
+}
+
+message AgentResponse {
+  map<string, string> results = 1;
+}
+
+service AgentService {
+  rpc ExecuteAgent (AgentRequest) returns (AgentResponse);
+}
