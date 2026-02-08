@@ -1,3 +1,4 @@
+# pyright: reportAttributeAccessIssue=false
 from core.config import *
 
 import grpc
@@ -25,6 +26,7 @@ class AgentService(AgentServiceServicer):
         ]
 
         result = await executor.execute(tasks)
+
         return pb.AgentResponse(results=result)
 
 
